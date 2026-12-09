@@ -6,3 +6,4 @@
 !/storage/**/.gitkeep
 /.superpowers/
 .phpunit.result.cache
+/.playwright-mcp/

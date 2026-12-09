@@ -45,6 +45,16 @@ if (!Csrf::validate(is_string($post['csrf'] ?? null) ? $post['csrf'] : null)) {
     $responder(false, 'Sua sessão expirou. Atualize a página e tente novamente.', [], [], 419);
 }
 
+$resultado = ContactForm::validate($post);
+if (isset($resultado['errors']['spam'])) {
+    // Robôs recebem "sucesso" e nada é enviado.
+    $responder(true, 'Mensagem enviada! Retornaremos em breve.');
+}
+if ($resultado['errors'] !== []) {
+    $responder(false, 'Confira os campos destacados.', $resultado['errors'], $resultado['data'], 422);
+}
+
+// Só envios válidos contam para o limite (quem corrige erros não é bloqueado).
 $base = dirname(__DIR__);
 $limiter = new RateLimiter(
     $base . '/storage/ratelimit',
@@ -53,15 +63,6 @@ $limiter = new RateLimiter(
 );
 if (!$limiter->allow((string) ($_SERVER['REMOTE_ADDR'] ?? 'desconhecido'))) {
     $responder(false, 'Muitas mensagens em pouco tempo. Tente de novo mais tarde ou fale pelo WhatsApp.', [], [], 429);
-}
-
-$resultado = ContactForm::validate($post);
-if (isset($resultado['errors']['spam'])) {
-    // Robôs recebem "sucesso" e nada é enviado.
-    $responder(true, 'Mensagem enviada! Retornaremos em breve.');
-}
-if ($resultado['errors'] !== []) {
-    $responder(false, 'Confira os campos destacados.', $resultado['errors'], $resultado['data'], 422);
 }
 
 $mailer = new Mailer($base . '/storage/logs/mail.log');
