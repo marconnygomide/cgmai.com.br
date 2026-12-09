@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="Documentos da empresa alimentando respostas da IA com fonte"><style>.l{fill:none;stroke:#3b82f6;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.s{fill:none;stroke:#1d4ed8;stroke-width:1.5;opacity:.7}.f{stroke-dasharray:6 10;animation:f 1.6s linear infinite}.p{animation:p 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.t{font-family:Inter,system-ui,sans-serif;fill:#dbeafe;font-size:15px;font-weight:600}.d{animation-delay:.8s}.d2{animation-delay:1.6s}@keyframes f{to{stroke-dashoffset:-32}}@keyframes p{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><defs><radialGradient id="gl"><stop offset="0" stop-color="#2563eb" stop-opacity=".45"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient></defs><circle cx="240" cy="200" r="190" fill="url(#gl)"/>
+<g class="l"><path d="M60 70h70l20 20v90H60z" fill="#0b1630"/><path d="M76 110h56M76 128h56M76 146h40"/></g>
+<g class="l"><path d="M60 210h70l20 20v90H60z" fill="#0b1630"/><path d="M76 250h56M76 268h56M76 286h40"/></g>
+<path class="l f" d="M150 130Q200 130 210 190M150 270Q200 270 210 210"/>
+<circle class="p" cx="232" cy="200" r="34" fill="#0b1630" stroke="#3b82f6" stroke-width="3"/><circle class="l" cx="228" cy="196" r="12"/><path class="l" d="M237 205l12 12"/>
+<path class="l f" d="M266 200H300"/>
+<rect x="300" y="128" width="150" height="144" rx="18" fill="#0b1630" stroke="#3b82f6" stroke-width="3"/>
+<path class="l" d="M320 160h110M320 180h110M320 200h80"/>
+<rect x="320" y="226" width="96" height="26" rx="13" fill="#1d4ed8" opacity=".35"/><text class="t" x="368" y="244" text-anchor="middle" style="font-size:12px">fonte: manual.pdf</text></svg>
