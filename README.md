@@ -25,7 +25,7 @@ vendor/bin/phpunit
 - `storage/` — limite de envios e log de falhas de e-mail (fora da web)
 
 ## Trocar a logo
-Há três variações em `public/assets/img/` (`logo-a.svg`, `logo-b.svg`, `logo-c.svg`). A usada no site é definida em `partials/logo.php`.
+Há três variações em `public/assets/img/` (`logo-a.svg`, `logo-b.svg`, `logo-c.svg`; a C é a escolhida). A usada no site é definida em `partials/logo.php`.
 
 ## Publicar
 Veja [docs/deploy.md](docs/deploy.md). Antes de publicar, rode `npm run build` e faça commit do `site.css`.

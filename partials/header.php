@@ -5,7 +5,7 @@ $prefixo = ($paginaInterna ?? false) ? '/' : '';
 ?>
 <header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-ink/80 backdrop-blur-lg">
   <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-    <a href="<?= $prefixo ?>#topo" class="block w-36 [&>svg]:h-auto [&>svg]:w-full" aria-label="CGM AI — início"><?php require __DIR__ . '/logo.php'; ?></a>
+    <a href="<?= $prefixo ?>#topo" class="block w-28 [&>svg]:h-auto [&>svg]:w-full" aria-label="CGM AI — início"><?php require __DIR__ . '/logo.php'; ?></a>
     <nav class="hidden items-center gap-8 md:flex" aria-label="Principal">
       <?php foreach ($menu as $id => $rotulo): ?>
         <a href="<?= $prefixo ?>#<?= $id ?>" class="text-sm font-medium text-slate-300 transition hover:text-white"><?= e($rotulo) ?></a>
