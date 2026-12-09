@@ -11,7 +11,7 @@
     </p>
     <div class="mt-10 flex flex-wrap justify-center gap-4">
       <a href="#contato" class="btn-primary">Fale conosco</a>
-      <a href="https://wa.me/5531980301211" target="_blank" rel="noopener" class="btn-ghost">Chamar no WhatsApp</a>
+      <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-ghost">Chamar no WhatsApp</a>
     </div>
     <p class="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
       by <a href="https://www.cgmit.com" target="_blank" rel="noopener" class="text-brand-500 hover:text-brand-100">CGM IT</a>

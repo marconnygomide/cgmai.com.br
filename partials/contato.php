@@ -21,7 +21,7 @@ $erro = static function (string $c) use ($form): string {
       <p class="mt-5 text-lg text-slate-400">Conte um pouco do seu desafio. Respondemos em até um dia útil.</p>
       <div class="mt-8 space-y-3 text-slate-300">
         <p><a href="mailto:contato@cgmai.com.br" class="hover:text-white">contato@cgmai.com.br</a></p>
-        <p><a href="https://wa.me/5531980301211" target="_blank" rel="noopener" class="hover:text-white">WhatsApp +55 (31) 98030-1211</a></p>
+        <p><a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="hover:text-white">WhatsApp +1 (306) 985-0843</a></p>
       </div>
     </div>
     <form id="form-contato" action="/contato.php" method="post" class="card space-y-5 p-6 md:col-span-3 md:p-10" novalidate data-reveal>

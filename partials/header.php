@@ -10,7 +10,7 @@ $prefixo = ($paginaInterna ?? false) ? '/' : '';
       <?php foreach ($menu as $id => $rotulo): ?>
         <a href="<?= $prefixo ?>#<?= $id ?>" class="text-sm font-medium text-slate-300 transition hover:text-white"><?= e($rotulo) ?></a>
       <?php endforeach; ?>
-      <a href="https://wa.me/5531980301211" target="_blank" rel="noopener" class="btn-primary !py-2 text-sm">WhatsApp</a>
+      <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-primary !py-2 text-sm">WhatsApp</a>
     </nav>
     <button id="menu-botao" type="button" class="rounded-lg p-2 text-brand-50 md:hidden" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -20,6 +20,6 @@ $prefixo = ($paginaInterna ?? false) ? '/' : '';
     <?php foreach ($menu as $id => $rotulo): ?>
       <a href="<?= $prefixo ?>#<?= $id ?>" class="block py-3 text-base font-medium text-slate-200"><?= e($rotulo) ?></a>
     <?php endforeach; ?>
-    <a href="https://wa.me/5531980301211" target="_blank" rel="noopener" class="btn-primary mt-3 w-full justify-center">WhatsApp</a>
+    <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-primary mt-3 w-full justify-center">WhatsApp</a>
   </nav>
 </header>
