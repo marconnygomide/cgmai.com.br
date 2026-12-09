@@ -49,6 +49,9 @@ sudo chmod -R 770 storage
 ```
 O `.env` e a pasta `storage/` ficam **fora** de `public/`, que é a única pasta exposta na web.
 
+## Atenção: proxy ou CDN (Cloudflare etc.)
+O limite de envios do formulário usa o IP de quem conecta (`REMOTE_ADDR`). Se o site ficar atrás de Cloudflare ou outro proxy, todos os visitantes parecerão ter o mesmo IP e o limite valerá para o site inteiro. Nesse caso, configure no Nginx o módulo `real_ip` (`set_real_ip_from` com as faixas do proxy e `real_ip_header CF-Connecting-IP`) para que o PHP receba o IP real.
+
 ## 5. Nginx
 Crie `/etc/nginx/sites-available/cgmai.com.br` (ajuste a versão do socket do PHP-FPM, ex.: `php8.3-fpm.sock`, conforme `ls /run/php/`):
 ```nginx

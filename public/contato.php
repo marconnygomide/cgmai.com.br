@@ -42,7 +42,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 
 $post = $_POST;
 if (!Csrf::validate(is_string($post['csrf'] ?? null) ? $post['csrf'] : null)) {
-    $responder(false, 'Sua sessão expirou. Atualize a página e tente novamente.', [], [], 419);
+    // Devolve o que foi digitado para a pessoa não perder a mensagem.
+    $responder(false, 'Sua sessão expirou. Confira os dados e envie novamente.', [], ContactForm::validate($post)['data'], 419);
 }
 
 $resultado = ContactForm::validate($post);

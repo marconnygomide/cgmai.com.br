@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace CgmAi;
 
-use PHPMailer\PHPMailer\Exception as MailerException;
 use PHPMailer\PHPMailer\PHPMailer;
 
 /**
@@ -57,7 +56,8 @@ final class Mailer
             ]);
 
             return $mail->send();
-        } catch (MailerException $e) {
+        } catch (\Throwable $e) {
+            // Qualquer falha vira log; o visitante só vê a mensagem amigável.
             $this->log($e->getMessage() . ' | ' . $mail->ErrorInfo);
             return false;
         }
