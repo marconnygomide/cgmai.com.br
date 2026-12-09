@@ -115,7 +115,7 @@
       });
       if (dados.ok) form.reset();
     } catch (e) {
-      mostrarStatus(false, 'Não conseguimos enviar agora. Tente novamente ou fale conosco pelo WhatsApp.');
+      mostrarStatus(false, form.dataset.falha);
     } finally {
       enviar.disabled = false;
       enviar.classList.remove('opacity-60');

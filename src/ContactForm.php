@@ -9,6 +9,7 @@ namespace CgmAi;
  */
 final class ContactForm
 {
+    /** Rótulos em português, usados no e-mail interno. */
     public const SERVICOS = [
         'agents' => 'Agentes de IA',
         'mcp' => 'MCP — IA conectada aos seus sistemas',
@@ -48,32 +49,32 @@ final class ContactForm
 
         $nome = $data['nome'];
         if ($nome === null || mb_strlen($nome) < 2 || mb_strlen($nome) > 100) {
-            $errors['nome'] = 'Informe seu nome (de 2 a 100 caracteres).';
+            $errors['nome'] = I18n::get('form.erros.nome');
         }
         if ($data['empresa'] === null || mb_strlen($data['empresa']) > 100) {
-            $errors['empresa'] = 'O nome da empresa pode ter até 100 caracteres.';
+            $errors['empresa'] = I18n::get('form.erros.empresa');
         }
         // O e-mail original com quebra de linha é recusado, não apenas limpo.
         $emailBruto = $post['email'] ?? '';
         if (!is_string($emailBruto) || preg_match('/[\r\n]/', $emailBruto)
             || filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) {
-            $errors['email'] = 'Informe um e-mail válido.';
+            $errors['email'] = I18n::get('form.erros.email');
         }
         if ($data['telefone'] === null || mb_strlen($data['telefone']) > 30) {
-            $errors['telefone'] = 'O telefone pode ter até 30 caracteres.';
+            $errors['telefone'] = I18n::get('form.erros.telefone');
         }
         if (!array_key_exists((string) $data['servico'], self::SERVICOS)) {
-            $errors['servico'] = 'Escolha um serviço de interesse.';
+            $errors['servico'] = I18n::get('form.erros.servico');
         }
         $msg = $data['mensagem'];
         if ($msg === null || mb_strlen($msg) < 10 || mb_strlen($msg) > 5000) {
-            $errors['mensagem'] = 'Escreva sua mensagem (de 10 a 5000 caracteres).';
+            $errors['mensagem'] = I18n::get('form.erros.mensagem');
         }
         if (empty($post['consentimento'])) {
-            $errors['consentimento'] = 'É preciso concordar com o uso dos dados para responder ao contato.';
+            $errors['consentimento'] = I18n::get('form.erros.consentimento');
         }
         if (($post['website'] ?? '') !== '') {
-            $errors['spam'] = 'Não foi possível enviar a mensagem.';
+            $errors['spam'] = I18n::get('form.erros.spam');
         }
 
         return ['data' => array_map(static fn (?string $v): string => $v ?? '', $data), 'errors' => $errors];

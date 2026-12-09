@@ -20,7 +20,8 @@ vendor/bin/phpunit
 
 ## Estrutura
 - `public/` — raiz web (`index.php`, `contato.php`, `privacidade.php`, assets)
-- `partials/` — pedaços da página; textos dos serviços em `partials/dados/servicos.php`
+- `lang/pt.php` e `lang/en.php` — **todos os textos do site** (português em `/`, inglês em `/en/`); as chaves dos dois arquivos devem ser as mesmas (há teste para isso)
+- `partials/` — pedaços da página, compartilhados pelos dois idiomas
 - `src/` — classes do formulário (`Config`, `Csrf`, `RateLimiter`, `ContactForm`, `Mailer`) e `input.css` do Tailwind
 - `storage/` — limite de envios e log de falhas de e-mail (fora da web)
 

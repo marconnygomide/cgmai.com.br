@@ -50,6 +50,7 @@ final class Mailer
                 'E-mail: ' . $data['email'],
                 'Telefone: ' . ($data['telefone'] ?: '-'),
                 'Serviço: ' . $servico,
+                'Idioma do site: ' . strtoupper(I18n::lang()),
                 '',
                 'Mensagem:',
                 $data['mensagem'],

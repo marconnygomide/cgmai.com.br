@@ -21,3 +21,9 @@ function e(?string $texto): string
 {
     return htmlspecialchars($texto ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+
+/** Texto traduzido do idioma atual. */
+function t(string $chave): mixed
+{
+    return CgmAi\I18n::get($chave);
+}
