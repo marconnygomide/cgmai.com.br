@@ -7,3 +7,7 @@
 /.superpowers/
 .phpunit.result.cache
 /.playwright-mcp/
+*.ttf
+*.TTF
+*.otf
+/public/_tmp/
