@@ -39,6 +39,9 @@ final class Mailer
                 (string) Config::get('MAIL_FROM_NAME', 'Site CGM AI'),
             );
             $mail->addAddress((string) Config::get('MAIL_TO', 'contato@cgmai.com.br'));
+            foreach (self::listaDeEmails(Config::get('MAIL_CC')) as $copia) {
+                $mail->addCC($copia);
+            }
             $mail->addReplyTo($data['email'], $data['nome']);
 
             $servico = ContactForm::SERVICOS[$data['servico']] ?? $data['servico'];
@@ -62,6 +65,20 @@ final class Mailer
             $this->log($e->getMessage() . ' | ' . $mail->ErrorInfo);
             return false;
         }
+    }
+
+    /**
+     * Converte "a@b.com, c@d.org" em lista, descartando vazios e endereços inválidos.
+     *
+     * @return list<string>
+     */
+    public static function listaDeEmails(?string $lista): array
+    {
+        $emails = array_map('trim', explode(',', $lista ?? ''));
+        return array_values(array_filter(
+            $emails,
+            static fn (string $e): bool => filter_var($e, FILTER_VALIDATE_EMAIL) !== false,
+        ));
     }
 
     private function log(string $mensagem): void
