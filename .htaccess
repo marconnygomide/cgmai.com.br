@@ -1,13 +1,19 @@
 # Hospedagem compartilhada (Hostinger/Apache/LiteSpeed): o projeto fica em public_html
 # e só a pasta public/ é servida. Em VPS com Nginx este arquivo é ignorado.
-DirectoryIndex index.php
+DirectoryIndex index.php index.html
 Options -Indexes
+
+# Cartão digital: vCard abre a tela de "Novo contato" (sem forçar download) e manifesto do app
+<IfModule mod_mime.c>
+    AddType "text/vcard; charset=utf-8" .vcf
+    AddType application/manifest+json .webmanifest
+</IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
     # Bloqueia arquivos e pastas internas (configuração, código, dependências, logs)
-    RewriteRule ^(\.env.*|\.git.*|\.htaccess|vendor|src|storage|lang|partials|tests|docs|node_modules|bootstrap\.php|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|tailwind\.config\.js|README\.md)(/|$) - [F,L,NC]
+    RewriteRule ^(\.env.*|\.git.*|\.htaccess|vendor|src|storage|lang|partials|tests|docs|node_modules|bootstrap\.php|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|tailwind\.config\.js|README\.md|card|tools|requirements-dev\.txt|\.venv)(/|$) - [F,L,NC]
 
     # Todo o resto é atendido a partir de public/
     RewriteCond %{REQUEST_URI} !^/public/

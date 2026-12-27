@@ -1,0 +1,13 @@
+{
+  "name": "Marconny Gomide · CGM AI",
+  "short_name": "Marconny · CGM AI",
+  "lang": "en-US",
+  "start_url": "/en/card/#qr",
+  "scope": "/en/card/",
+  "display": "browser",
+  "theme_color": "#090d16",
+  "background_color": "#090d16",
+  "icons": [
+    {"src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

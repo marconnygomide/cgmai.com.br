@@ -11,3 +11,9 @@
 *.TTF
 *.otf
 /public/_tmp/
+
+# Cartão digital: venv e caches do Python; a Inter (OFL) do gerador é versionada
+/.venv/
+__pycache__/
+.pytest_cache/
+!/tools/fonts/*.ttf

@@ -1,0 +1,47 @@
+{
+  "name": "Marconny Gomide",
+  "given_name": "Marconny",
+  "family_name": "Gomide",
+  "title": {
+    "pt": "Engenheiro de Dados & IA",
+    "en": "Data & AI Engineer"
+  },
+  "org": "CGM AI",
+  "phone_e164": "+5531980301211",
+  "phone_display": "+55 (31) 98030-1211",
+  "whatsapp_e164": "+5531990997365",
+  "whatsapp_display": "+55 (31) 99099-7365",
+  "email": "contato@cgmai.com.br",
+  "site": {
+    "pt": "https://cgmai.com.br/",
+    "en": "https://cgmai.com.br/en/"
+  },
+  "address": {
+    "br": {
+      "display": {
+        "pt": "Rua Itajaí, 535, Caravelas, Ipatinga/MG, Brasil",
+        "en": "Rua Itajaí, 535, Caravelas, Ipatinga/MG, Brazil"
+      },
+      "street": "Rua Itajaí, 535",
+      "locality": "Caravelas",
+      "city": "Ipatinga",
+      "region": "MG",
+      "country": "Brasil"
+    },
+    "us": {
+      "display": {
+        "pt": "6 Chatham Rd., Everett, MA, USA",
+        "en": "6 Chatham Rd., Everett, MA, USA"
+      },
+      "street": "6 Chatham Rd.",
+      "locality": "",
+      "city": "Everett",
+      "region": "MA",
+      "country": "USA"
+    }
+  },
+  "card_url": {
+    "pt": "https://cgmai.com.br/cartao/",
+    "en": "https://cgmai.com.br/en/card/"
+  }
+}

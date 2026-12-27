@@ -30,3 +30,17 @@ Há três variações em `public/assets/img/` (`logo-a.svg`, `logo-b.svg`, `logo
 
 ## Publicar
 Veja [docs/deploy.md](docs/deploy.md). Antes de publicar, rode `npm run build` e faça commit do `site.css`.
+
+## Cartão digital
+Páginas estáticas em `/cartao/` (pt) e `/en/card/` (en). Os dados ficam em `card/cartao.json`; vCard, QR Codes, prévias e ícone são gerados por `tools/build_card.py`:
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt   # Linux/Mac: .venv/bin/python
+.venv/Scripts/python tools/build_card.py
+.venv/Scripts/python -m pytest tools/tests
+```
+Ao mudar um dado, ajuste também o texto das duas páginas (`public/cartao/index.html` e `public/en/card/index.html`); os testes acusam divergência. Os arquivos gerados são versionados, então o servidor não precisa de Python.
+
+**A URL do QR Code é permanente:** cartões já impressos ou salvos apontam para `https://cgmai.com.br/cartao/` e `/en/card/`. Não mude esses endereços.
+
+Depois de publicar, confira no servidor: `curl -I https://cgmai.com.br/cartao/cgm-ai-marconny.vcf` deve responder `Content-Type: text/vcard`; teste "Salvar contato" no iPhone e no Android, a prévia do link no WhatsApp e a leitura do QR com a câmera.
