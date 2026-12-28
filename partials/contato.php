@@ -1,11 +1,14 @@
 <?php
 declare(strict_types=1);
 
+use CgmAi\ContactForm;
 use CgmAi\Csrf;
 
 $form = $_SESSION['form'] ?? ['message' => '', 'errors' => [], 'data' => []];
 unset($_SESSION['form']);
 $enviado = isset($_GET['enviado']);
+// Valor devolvido após erro no envio; sem ele, a pré-seleção dos links (?interesse=, ?ramo=).
+$escolha = ($form['data'] ?? []) !== [] ? $form['data'] : ContactForm::preselecao($_GET);
 $val = static fn (string $c): string => e($form['data'][$c] ?? '');
 $erro = static function (string $c) use ($form): string {
     $m = $form['errors'][$c] ?? '';
@@ -22,6 +25,7 @@ $erro = static function (string $c) use ($form): string {
         <p><a href="mailto:contato@cgmai.com.br" class="hover:text-white">contato@cgmai.com.br</a></p>
         <p><a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="hover:text-white">WhatsApp +1 (306) 985-0843</a></p>
       </div>
+      <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-ghost mt-8"><?= e(t('contato.whatsapp_agora')) ?></a>
     </div>
     <form id="form-contato" data-falha="<?= e(t('form.falha')) ?>" action="/contato.php" method="post" class="card space-y-5 p-6 md:col-span-3 md:p-10" novalidate data-reveal>
       <div id="form-status" role="status" aria-live="polite" class="<?= ($enviado || $form['message']) ? '' : 'hidden' ?> rounded-xl px-4 py-3 text-sm <?= $enviado ? 'bg-emerald-500/10 text-emerald-300' : 'bg-red-500/10 text-red-300' ?>">
@@ -41,9 +45,18 @@ $erro = static function (string $c) use ($form): string {
         <select id="servico" name="servico" class="campo" required>
           <option value=""><?= e(t('contato.selecione')) ?></option>
           <?php foreach (t('contato.servicos') as $chave => $rotulo): ?>
-            <option value="<?= e($chave) ?>" <?= ($form['data']['servico'] ?? '') === $chave ? 'selected' : '' ?>><?= e($rotulo) ?></option>
+            <option value="<?= e($chave) ?>" <?= ($escolha['servico'] ?? '') === $chave ? 'selected' : '' ?>><?= e($rotulo) ?></option>
           <?php endforeach; ?>
         </select><?= $erro('servico') ?>
+      </div>
+      <div>
+        <label for="ramo" class="mb-2 block text-sm font-medium text-slate-200"><?= e(t('contato.ramo')) ?></label>
+        <select id="ramo" name="ramo" class="campo">
+          <option value=""><?= e(t('contato.ramo_opcional')) ?></option>
+          <?php foreach (t('contato.ramos') as $chave => $rotulo): ?>
+            <option value="<?= e($chave) ?>" <?= ($escolha['ramo'] ?? '') === $chave ? 'selected' : '' ?>><?= e($rotulo) ?></option>
+          <?php endforeach; ?>
+        </select><?= $erro('ramo') ?>
       </div>
       <div><label for="mensagem" class="mb-2 block text-sm font-medium text-slate-200"><?= e(t('contato.mensagem')) ?> *</label><textarea id="mensagem" name="mensagem" rows="5" class="campo" required maxlength="5000"><?= $val('mensagem') ?></textarea><?= $erro('mensagem') ?></div>
       <div>

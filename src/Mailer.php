@@ -44,20 +44,9 @@ final class Mailer
             }
             $mail->addReplyTo($data['email'], $data['nome']);
 
-            $servico = ContactForm::SERVICOS[$data['servico']] ?? $data['servico'];
-            $mail->Subject = 'Contato pelo site — ' . $servico;
+            $mail->Subject = 'Contato pelo site — ' . self::rotulo(ContactForm::SERVICOS, $data['servico']);
             $mail->isHTML(false);
-            $mail->Body = implode("\n", [
-                'Nome: ' . $data['nome'],
-                'Empresa: ' . ($data['empresa'] ?: '-'),
-                'E-mail: ' . $data['email'],
-                'Telefone: ' . ($data['telefone'] ?: '-'),
-                'Serviço: ' . $servico,
-                'Idioma do site: ' . strtoupper(I18n::lang()),
-                '',
-                'Mensagem:',
-                $data['mensagem'],
-            ]);
+            $mail->Body = self::corpo($data);
 
             return $mail->send();
         } catch (\Throwable $e) {
@@ -65,6 +54,33 @@ final class Mailer
             $this->log($e->getMessage() . ' | ' . $mail->ErrorInfo);
             return false;
         }
+    }
+
+    /**
+     * Texto do e-mail interno (sempre em português, com o idioma em que o visitante escreveu).
+     *
+     * @param array<string, string> $data
+     */
+    public static function corpo(array $data): string
+    {
+        return implode("\n", [
+            'Nome: ' . $data['nome'],
+            'Empresa: ' . ($data['empresa'] ?: '-'),
+            'E-mail: ' . $data['email'],
+            'Telefone: ' . ($data['telefone'] ?: '-'),
+            'Interesse: ' . self::rotulo(ContactForm::SERVICOS, $data['servico']),
+            'Ramo: ' . (($data['ramo'] ?? '') === '' ? '-' : self::rotulo(ContactForm::RAMOS, $data['ramo'])),
+            'Idioma do site: ' . strtoupper(I18n::lang()),
+            '',
+            'Mensagem:',
+            $data['mensagem'],
+        ]);
+    }
+
+    /** @param array<string, string> $lista */
+    private static function rotulo(array $lista, string $chave): string
+    {
+        return $lista[$chave] ?? $chave;
     }
 
     /**

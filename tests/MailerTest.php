@@ -15,4 +15,14 @@ final class MailerTest extends TestCase
         );
         self::assertSame([], Mailer::listaDeEmails(null));
     }
+
+    public function testCorpoTrazInteresseERamo(): void
+    {
+        $dados = ['nome' => 'Ana', 'empresa' => '', 'email' => 'ana@acme.com.br', 'telefone' => '',
+            'servico' => 'platform', 'ramo' => 'clinicas', 'mensagem' => 'Quero conversar.'];
+        $corpo = Mailer::corpo($dados);
+        self::assertStringContainsString('Interesse: CGM AI Platform', $corpo);
+        self::assertStringContainsString('Ramo: Clínicas', $corpo);
+        self::assertStringContainsString('Ramo: -', Mailer::corpo(['ramo' => ''] + $dados));
+    }
 }

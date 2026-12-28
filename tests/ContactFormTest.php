@@ -14,7 +14,7 @@ final class ContactFormTest extends TestCase
             'empresa' => 'ACME',
             'email' => 'ana@acme.com.br',
             'telefone' => '(31) 99999-0000',
-            'servico' => 'agents',
+            'servico' => 'platform',
             'mensagem' => 'Quero automatizar o atendimento da empresa.',
             'consentimento' => '1',
             'website' => '',
@@ -26,7 +26,7 @@ final class ContactFormTest extends TestCase
         $r = ContactForm::validate($this->valido());
         self::assertSame([], $r['errors']);
         self::assertSame('Ana Souza', $r['data']['nome']);
-        self::assertSame('agents', $r['data']['servico']);
+        self::assertSame('platform', $r['data']['servico']);
     }
 
     public function testCamposObrigatorios(): void
@@ -73,5 +73,38 @@ final class ContactFormTest extends TestCase
         $r = ContactForm::validate($this->valido(['mensagem' => 'oi', 'nome' => ['x']]));
         self::assertArrayHasKey('mensagem', $r['errors']);
         self::assertArrayHasKey('nome', $r['errors']);
+    }
+
+    public function testAceitaNovosInteresses(): void
+    {
+        foreach (array_keys(ContactForm::SERVICOS) as $chave) {
+            $r = ContactForm::validate($this->valido(['servico' => $chave]));
+            self::assertArrayNotHasKey('servico', $r['errors'], $chave);
+        }
+        self::assertSame(['projeto', 'platform', 'implementacao', 'site', 'outro'], array_keys(ContactForm::SERVICOS));
+        $r = ContactForm::validate($this->valido(['servico' => 'agents']));
+        self::assertArrayHasKey('servico', $r['errors']);
+    }
+
+    public function testRamoOpcionalEValidado(): void
+    {
+        foreach (['', 'clinicas'] as $ramo) {
+            $r = ContactForm::validate($this->valido(['ramo' => $ramo]));
+            self::assertArrayNotHasKey('ramo', $r['errors'], $ramo);
+            self::assertSame($ramo, $r['data']['ramo']);
+        }
+        self::assertSame('', ContactForm::validate($this->valido())['data']['ramo']);
+        foreach (['padaria', ['x']] as $ramo) {
+            $r = ContactForm::validate($this->valido(['ramo' => $ramo]));
+            self::assertArrayHasKey('ramo', $r['errors']);
+        }
+    }
+
+    public function testPreselecaoSoAceitaChavesDaLista(): void
+    {
+        self::assertSame(['servico' => 'platform', 'ramo' => 'outro'], ContactForm::preselecao(['interesse' => 'platform', 'ramo' => 'outro']));
+        self::assertSame(['servico' => '', 'ramo' => ''], ContactForm::preselecao(['interesse' => '<b>x</b>', 'ramo' => 'zzz']));
+        self::assertSame(['servico' => '', 'ramo' => ''], ContactForm::preselecao([]));
+        self::assertSame(['servico' => '', 'ramo' => ''], ContactForm::preselecao(['interesse' => ['platform'], 'ramo' => 1]));
     }
 }

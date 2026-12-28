@@ -9,14 +9,39 @@ namespace CgmAi;
  */
 final class ContactForm
 {
-    /** Rótulos em português, usados no e-mail interno. */
+    /** Ofertas do campo "O que você procura" (POST `servico`); rótulos em pt para o e-mail interno. */
     public const SERVICOS = [
-        'agents' => 'Agentes de IA',
-        'mcp' => 'MCP — IA conectada aos seus sistemas',
-        'rag' => 'RAG — IA com o conhecimento da empresa',
-        'atendimento' => 'Atendimento automático WhatsApp/Instagram',
+        'projeto' => 'Projeto de IA da Empresa',
+        'platform' => 'CGM AI Platform',
+        'implementacao' => 'Implementação',
+        'site' => 'Site para a empresa',
         'outro' => 'Outro assunto',
     ];
+
+    /** Ramos da empresa (campo opcional); rótulos em pt para o e-mail interno. */
+    public const RAMOS = [
+        'restaurantes' => 'Restaurantes',
+        'clinicas' => 'Clínicas',
+        'agencias' => 'Agências de marketing',
+        'corretores' => 'Corretores de imóveis',
+        'outro' => 'Outro ramo',
+    ];
+
+    /**
+     * Pré-seleção vinda dos links do site (?interesse=…&ramo=…); só aceita chaves conhecidas.
+     *
+     * @param array<string, mixed> $query
+     * @return array{servico: string, ramo: string}
+     */
+    public static function preselecao(array $query): array
+    {
+        $chave = static function (string $campo, array $lista) use ($query): string {
+            $valor = $query[$campo] ?? '';
+            return is_string($valor) && array_key_exists($valor, $lista) ? $valor : '';
+        };
+
+        return ['servico' => $chave('interesse', self::SERVICOS), 'ramo' => $chave('ramo', self::RAMOS)];
+    }
 
     /**
      * @param array<string, mixed> $post
@@ -43,6 +68,7 @@ final class ContactForm
             'email' => $texto('email'),
             'telefone' => $texto('telefone'),
             'servico' => $texto('servico'),
+            'ramo' => $texto('ramo'),
             'mensagem' => $texto('mensagem', false),
         ];
         $errors = [];
@@ -65,6 +91,9 @@ final class ContactForm
         }
         if (!array_key_exists((string) $data['servico'], self::SERVICOS)) {
             $errors['servico'] = I18n::get('form.erros.servico');
+        }
+        if ($data['ramo'] === null || ($data['ramo'] !== '' && !array_key_exists($data['ramo'], self::RAMOS))) {
+            $errors['ramo'] = I18n::get('form.erros.ramo');
         }
         $msg = $data['mensagem'];
         if ($msg === null || mb_strlen($msg) < 10 || mb_strlen($msg) > 5000) {
