@@ -153,12 +153,73 @@ return [
             'alt' => 'Agente reunindo atendimento, vendas e pendências num relatório',
         ],
     ],
+    'precos' => [
+        'eyebrow' => 'Preços',
+        'titulo' => 'Primeiro o projeto, depois a IA trabalhando.',
+        'texto' => 'Você sabe o que vai ser feito, em que ordem e por quanto antes de contratar. Ou começa direto pela Platform.',
+        'nota' => 'Valores de partida. Canais, pessoas e integrações a mais entram na proposta, que fecha o total. As mensagens cobradas pela Meta no WhatsApp são pagas à parte.',
+        'planos' => [
+            [
+                'chave' => 'projeto', 'nome' => 'Projeto de IA da Empresa', 'etiqueta' => 'Comece por aqui · cerca de 2 semanas',
+                'preco' => 'R$ 1.999', 'periodo' => 'pagamento único', 'extra' => '',
+                'inclui' => [
+                    'Mapa das tarefas que se repetem na empresa',
+                    'O que dá para integrar com os sistemas de hoje',
+                    'Ordem, prazo e valor de cada passo',
+                ],
+                'obs' => 'Abatido da Implementação se ela for fechada em até 60 dias.', 'cta' => 'Quero o Projeto', 'destaque' => false,
+            ],
+            [
+                'chave' => 'platform', 'nome' => 'CGM AI Platform', 'etiqueta' => 'Não precisa do Projeto',
+                'preco' => 'R$ 667', 'periodo' => '/mês', 'extra' => '+ R$ 797 de implantação',
+                'inclui' => [
+                    'Engage + Knowledge: WhatsApp atendendo com os seus documentos',
+                    '1 número de WhatsApp conectado',
+                    '1 pessoa da equipe na caixa de atendimento',
+                ],
+                'obs' => 'Connect e Agents entram na proposta.', 'cta' => 'Quero a Platform', 'destaque' => true,
+            ],
+            [
+                'chave' => 'implementacao', 'nome' => 'Implementação', 'etiqueta' => 'Depois do Projeto',
+                'preco' => 'R$ 7.900', 'periodo' => '', 'extra' => '',
+                'inclui' => [
+                    '1 agente ligado a 1 sistema da empresa',
+                    'Testes com casos reais antes de liberar',
+                    'Regras do que a IA faz sozinha e do que passa para a pessoa',
+                ],
+                'obs' => 'Acompanhamento mensal e uso da IA informados na proposta.', 'cta' => 'Quero implementar', 'destaque' => false,
+            ],
+        ],
+    ],
+    'sites' => [
+        'eyebrow' => 'Sites',
+        'titulo' => 'A CGM cria o site da sua empresa.',
+        'texto' => 'Um site bonito, rápido e que trabalha junto com a IA: quem chega pelo Google encontra o caminho até o seu WhatsApp.',
+        'pontos' => [
+            'Feito sob medida, sem modelo pronto',
+            'Pronto para o Google e para o WhatsApp',
+            'Domínio sempre em nome da sua empresa',
+        ],
+        'cta' => 'Quero o meu site',
+    ],
+    'faq' => [
+        'eyebrow' => 'Antes de começar',
+        'titulo' => 'Perguntas que todo mundo faz.',
+        'itens' => [
+            ['Preciso trocar os sistemas que uso?', 'Na maioria dos casos, não. A IA se conecta ao que você já usa sempre que o sistema permite integração; quando não permite, mostramos as alternativas no Projeto.'],
+            ['A IA decide sozinha?', 'Não no que importa. Dinheiro, cliente e publicação passam pela sua aprovação. A IA cuida da rotina e chama uma pessoa quando precisa.'],
+            ['Meus dados ficam seguros?', 'As consultas aos seus sistemas são somente leitura, dado sensível só aparece depois de confirmar quem pergunta com código de verificação, e o conhecimento da empresa fica disponível só para quem você autorizar.'],
+            ['Quanto tempo leva para começar?', 'O Projeto de IA leva cerca de 2 semanas. O prazo do piloto e da implementação é combinado na proposta, conforme o escopo.'],
+            ['Posso testar antes de contratar?', 'Pode. Mande "oi" para o nosso WhatsApp de demonstração e converse como se fosse um cliente. Depois, o piloto mostra a IA funcionando com os seus clientes de verdade.'],
+            ['Vocês atendem a minha cidade?', 'Sim. O atendimento é 100% online, para todo o Brasil e para os Estados Unidos.'],
+        ],
+    ],
     'processo' => [
         'eyebrow' => 'Como trabalhamos',
         'titulo' => 'Da primeira conversa ao resultado, sem salto no escuro.',
         'etapas' => [
             ['Diagnóstico', 'Entendemos sua operação e apontamos onde a IA traz retorno mais rápido.'],
-            ['Piloto', 'Colocamos uma solução para rodar em escala pequena e medimos o resultado com você.'],
+            ['Piloto', 'Começamos pequeno e com escopo fechado: um atendimento, os seus documentos, o seu WhatsApp. Você vê funcionando com os seus clientes e mede o resultado.'],
             ['Produção', 'Com o resultado comprovado, ampliamos, treinamos a equipe e acompanhamos.'],
         ],
     ],

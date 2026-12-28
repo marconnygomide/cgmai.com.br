@@ -14,6 +14,9 @@ final class PaginasTest extends TestCase
     /** Palavras que denunciam português esquecido na versão em inglês. */
     private const SINAIS_PT = ['você', 'empresa', 'ção', 'Seu ramo', 'Conte como'];
 
+    /** Ordem das seções da home. */
+    private const ORDEM_HOME = ['topo', 'areas', 'platform', 'precos', 'sites', 'como-trabalhamos', 'faq', 'contato'];
+
     /** @var array<string, string> */
     private static array $cache = [];
 
@@ -115,6 +118,50 @@ final class PaginasTest extends TestCase
     public function testAgentsMantidoComoAncora(string $script): void
     {
         self::assertSame(1, substr_count(self::renderizar($script), 'id="agents"'));
+    }
+
+    /** @dataProvider homes */
+    public function testPrecos(string $script): void
+    {
+        $precos = $this->secao(self::renderizar($script), 'precos');
+        foreach (['R$ 1.999', 'R$ 667', 'R$ 797', 'R$ 7.900', 'Meta'] as $texto) {
+            self::assertStringContainsString($texto, $precos, $texto);
+        }
+        foreach (['projeto', 'platform', 'implementacao'] as $chave) {
+            self::assertStringContainsString('href="?interesse=' . $chave . '#contato"', $precos, $chave);
+        }
+        self::assertSame(1, substr_count($precos, 'data-destaque'));
+    }
+
+    /** @dataProvider homes */
+    public function testSites(string $script): void
+    {
+        self::assertStringContainsString('href="?interesse=site#contato"', $this->secao(self::renderizar($script), 'sites'));
+    }
+
+    /** @dataProvider homes */
+    public function testFaq(string $script): void
+    {
+        self::assertSame(6, substr_count($this->secao(self::renderizar($script), 'faq'), '<details'));
+    }
+
+    /** @dataProvider homes */
+    public function testComoTrabalhamosCitaPiloto(string $script): void
+    {
+        $secao = $this->secao(self::renderizar($script), 'como-trabalhamos');
+        self::assertStringContainsString($script === 'index.php' ? 'escopo fechado' : 'fixed scope', $secao);
+    }
+
+    /** @dataProvider homes */
+    public function testOrdemDasSecoes(string $script): void
+    {
+        $html = self::renderizar($script);
+        $ordem = self::ORDEM_HOME;
+        $posicoes = array_map(static fn (string $id): int|false => strpos($html, 'id="' . $id . '"'), $ordem);
+        self::assertNotContains(false, $posicoes, implode(',', $ordem));
+        $ordenadas = $posicoes;
+        sort($ordenadas);
+        self::assertSame($ordenadas, $posicoes);
     }
 
     /** Trecho do HTML da seção com o id dado até a próxima <section. */

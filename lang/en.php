@@ -153,12 +153,73 @@ return [
             'alt' => 'Agent gathering service, sales and pending items into a report',
         ],
     ],
+    'precos' => [
+        'eyebrow' => 'Pricing',
+        'titulo' => 'Plan first, then put AI to work.',
+        'texto' => 'You know what will be done, in what order and for how much before you commit. Or start straight with the Platform.',
+        'nota' => 'Starting prices, in Brazilian reais. Extra channels, people and integrations go into the proposal, which sets the final amount. Messages charged by Meta on WhatsApp are paid separately.',
+        'planos' => [
+            [
+                'chave' => 'projeto', 'nome' => 'Company AI Project', 'etiqueta' => 'Start here · about 2 weeks',
+                'preco' => 'R$ 1.999', 'periodo' => 'one-time payment', 'extra' => '',
+                'inclui' => [
+                    'Map of the tasks that repeat across your business',
+                    'What can be integrated with the systems you use today',
+                    'Order, timeline and price of each step',
+                ],
+                'obs' => 'Deducted from the Implementation if it is signed within 60 days.', 'cta' => 'I want the Project', 'destaque' => false,
+            ],
+            [
+                'chave' => 'platform', 'nome' => 'CGM AI Platform', 'etiqueta' => 'No Project needed',
+                'preco' => 'R$ 667', 'periodo' => '/month', 'extra' => '+ R$ 797 setup',
+                'inclui' => [
+                    'Engage + Knowledge: WhatsApp answering from your documents',
+                    '1 WhatsApp number connected',
+                    '1 team member in the service inbox',
+                ],
+                'obs' => 'Connect and Agents are quoted in the proposal.', 'cta' => 'I want the Platform', 'destaque' => true,
+            ],
+            [
+                'chave' => 'implementacao', 'nome' => 'Implementation', 'etiqueta' => 'After the Project',
+                'preco' => 'R$ 7.900', 'periodo' => '', 'extra' => '',
+                'inclui' => [
+                    '1 agent connected to 1 of your systems',
+                    'Tests with real cases before going live',
+                    'Rules for what AI does alone and what goes to a person',
+                ],
+                'obs' => 'Monthly support and AI usage are listed in the proposal.', 'cta' => 'I want to implement', 'destaque' => false,
+            ],
+        ],
+    ],
+    'sites' => [
+        'eyebrow' => 'Websites',
+        'titulo' => 'CGM builds your company website.',
+        'texto' => 'A good-looking, fast website that works together with AI: visitors who find you on Google get straight to your WhatsApp.',
+        'pontos' => [
+            'Custom-made, no templates',
+            'Ready for Google and for WhatsApp',
+            'The domain always in your company’s name',
+        ],
+        'cta' => 'I want my website',
+    ],
+    'faq' => [
+        'eyebrow' => 'Before you start',
+        'titulo' => 'Questions everyone asks.',
+        'itens' => [
+            ['Do I need to replace the systems I use?', 'In most cases, no. AI connects to what you already use whenever the system allows integration; when it does not, we show the alternatives in the Project.'],
+            ['Does AI make decisions on its own?', 'Not on what matters. Money, customers and publishing go through your approval. AI handles the routine and calls a person when needed.'],
+            ['Is my data safe?', 'Lookups in your systems are read-only, sensitive data is shown only after confirming who is asking with a verification code, and your business knowledge is available only to the people you authorize.'],
+            ['How long does it take to get started?', 'The AI Project takes about 2 weeks. The timeline for the pilot and the implementation is agreed in the proposal, according to the scope.'],
+            ['Can I try it before buying?', 'Yes. Send "oi" to our demo WhatsApp and chat as if you were a customer (the demo is in Portuguese). Then the pilot shows AI working with your real customers.'],
+            ['Do you serve my city?', 'Yes. We work 100% online, across Brazil and the United States.'],
+        ],
+    ],
     'processo' => [
         'eyebrow' => 'How we work',
         'titulo' => 'From first conversation to results, with no leap in the dark.',
         'etapas' => [
             ['Assessment', 'We learn how your operation works and point out where AI pays off fastest.'],
-            ['Pilot', 'We run a solution on a small scale and measure the results with you.'],
+            ['Pilot', 'We start small with a fixed scope: one service flow, your documents, your WhatsApp. You see it working with your customers and measure the results.'],
             ['Production', 'Once the results are proven, we scale up, train your team and stay alongside you.'],
         ],
     ],
