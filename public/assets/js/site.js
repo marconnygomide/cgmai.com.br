@@ -61,11 +61,21 @@
     return true;
   };
 
+  // Links como ?interesse=platform#contato: na mesma página não há recarga, então a escolha é feita aqui.
+  const preSelecionar = (params) => {
+    [['interesse', 'servico'], ['ramo', 'ramo']].forEach(([parametro, campo]) => {
+      const select = document.getElementById(campo);
+      const valor = params.get(parametro);
+      if (select && valor && [...select.options].some((o) => o.value === valor)) select.value = valor;
+    });
+  };
+
   document.addEventListener('click', (ev) => {
     const link = ev.target.closest('a[href]');
     if (!link) return;
     const url = new URL(link.href, location.href);
     if (url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+    preSelecionar(url.searchParams);
     if (irPara(url.hash, true)) {
       ev.preventDefault();
       fecharMenu();

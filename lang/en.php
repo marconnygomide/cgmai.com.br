@@ -339,7 +339,7 @@ return [
         'h1' => 'Privacy policy',
         'intro' => 'This policy explains how CGM AI handles the information sent through this website’s contact form, in compliance with Brazil’s General Data Protection Law (LGPD, Law No. 13,709/2018).',
         'secoes' => [
-            ['What we collect', 'Name, company, email, phone, service of interest and the message you write. We use no tracking or advertising cookies; the site uses only a technical session cookie required for form security.'],
+            ['What we collect', 'Name, company, email, phone, what you are looking for, your industry (if you provide it) and the message you write. We use no tracking or advertising cookies; the site uses only a technical session cookie required for form security.'],
             ['How we use it', 'Only to reply to your message and, if you wish, to continue the business conversation. We do not sell or share your data with third parties for marketing.'],
             ['How long we keep it', 'Your message is sent to our mailbox and is not stored on the website. We keep the conversation for as long as needed to serve you.'],
         ],

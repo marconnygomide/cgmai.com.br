@@ -339,7 +339,7 @@ return [
         'h1' => 'Política de privacidade',
         'intro' => 'Esta política explica como a CGM AI trata os dados enviados pelo formulário de contato deste site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).',
         'secoes' => [
-            ['Quais dados coletamos', 'Nome, empresa, e-mail, telefone, serviço de interesse e a mensagem que você escrever. Não usamos cookies de rastreamento nem de publicidade; o site usa apenas um cookie técnico de sessão, necessário para a segurança do formulário.'],
+            ['Quais dados coletamos', 'Nome, empresa, e-mail, telefone, o que você procura, o ramo da empresa (se você informar) e a mensagem que você escrever. Não usamos cookies de rastreamento nem de publicidade; o site usa apenas um cookie técnico de sessão, necessário para a segurança do formulário.'],
             ['Para que usamos', 'Exclusivamente para responder ao seu contato e, se você quiser, dar continuidade à conversa comercial. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.'],
             ['Por quanto tempo guardamos', 'A mensagem é enviada à nossa caixa de e-mail e não fica armazenada no site. Mantemos a conversa enquanto for necessária para o atendimento.'],
         ],

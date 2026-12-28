@@ -221,6 +221,16 @@ final class PaginasTest extends TestCase
         self::assertStringContainsString('<a href="/en/platform/" hreflang="en"', $html);
     }
 
+    public function testPrivacidadeCitaOsDadosDoFormulario(): void
+    {
+        $pt = strip_tags(self::renderizar('privacidade.php'));
+        self::assertStringContainsString('ramo da empresa', $pt);
+        self::assertStringContainsString('o que você procura', $pt);
+        $en = strip_tags(self::renderizar('en/privacy.php'));
+        self::assertStringContainsString('industry', $en);
+        self::assertStringContainsString('what you are looking for', $en);
+    }
+
     /** Trecho do HTML da seção com o id dado até a próxima <section. */
     private function secao(string $html, string $id): string
     {
