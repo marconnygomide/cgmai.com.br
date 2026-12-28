@@ -96,6 +96,27 @@ final class PaginasTest extends TestCase
         }
     }
 
+    /** @dataProvider homes */
+    public function testPlatformNaHome(string $script): void
+    {
+        $html = self::renderizar($script);
+        $platform = substr($html, (int) strpos($html, 'id="platform"'));
+        self::assertStringContainsString('id="platform"', $html);
+        foreach (['knowledge', 'connect', 'engage', 'agents', 'rag', 'mcp', 'atendimento'] as $id) {
+            self::assertStringContainsString('id="' . $id . '"', $platform, $id);
+        }
+        $url = $script === 'index.php' ? '/platform/' : '/en/platform/';
+        self::assertStringContainsString('href="' . $url . '"', $platform);
+        self::assertStringContainsString(self::TESTE_WHATSAPP, $platform);
+        self::assertStringContainsString('CGM AI Platform', $platform);
+    }
+
+    /** @dataProvider homes */
+    public function testAgentsMantidoComoAncora(string $script): void
+    {
+        self::assertSame(1, substr_count(self::renderizar($script), 'id="agents"'));
+    }
+
     /** Trecho do HTML da seção com o id dado até a próxima <section. */
     private function secao(string $html, string $id): string
     {

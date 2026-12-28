@@ -7,9 +7,7 @@ require $partials . '/header.php';
 echo '<main>';
 require $partials . '/hero.php';
 require $partials . '/areas.php';
-foreach (t('servicos') as $indice => $servico) {
-    require $partials . '/servico.php';
-}
+require $partials . '/platform-home.php';
 require $partials . '/processo.php';
 require $partials . '/contato.php';
 echo '</main>';

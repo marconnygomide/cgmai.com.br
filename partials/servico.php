@@ -4,6 +4,9 @@ declare(strict_types=1);
 $textoEsquerda = $indice % 2 === 0;
 ?>
 <section id="<?= e($servico['id']) ?>" class="relative py-20 md:py-28">
+  <?php if (($servico['alias'] ?? '') !== ''): ?>
+    <span id="<?= e($servico['alias']) ?>" class="block" aria-hidden="true"></span>
+  <?php endif; ?>
   <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20">
     <div class="<?= $textoEsquerda ? 'md:order-1' : 'md:order-2' ?> order-2" data-reveal>
       <p class="eyebrow"><?= e($servico['eyebrow']) ?></p>
@@ -11,6 +14,9 @@ $textoEsquerda = $indice % 2 === 0;
       <?php foreach ($servico['paragrafos'] as $p): ?>
         <p class="mt-5 text-lg leading-relaxed text-slate-400"><?= e($p) ?></p>
       <?php endforeach; ?>
+      <?php if (($servico['nota'] ?? '') !== ''): ?>
+        <p class="mt-5 rounded-xl border border-brand-500/30 bg-brand-600/10 px-4 py-3 text-sm italic text-brand-100"><?= e($servico['nota']) ?></p>
+      <?php endif; ?>
       <ul class="mt-8 space-y-3">
         <?php foreach ($servico['beneficios'] as $b): ?>
           <li class="flex gap-3 text-slate-200">
