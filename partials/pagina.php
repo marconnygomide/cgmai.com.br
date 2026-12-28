@@ -9,6 +9,7 @@ require $partials . '/hero.php';
 require $partials . '/areas.php';
 require $partials . '/platform-home.php';
 require $partials . '/precos.php';
+require $partials . '/segmentos.php';
 require $partials . '/sites.php';
 require $partials . '/processo.php';
 require $partials . '/faq.php';

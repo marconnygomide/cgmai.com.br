@@ -191,6 +191,56 @@ return [
             ],
         ],
     ],
+    'segmentos' => [
+        'eyebrow' => 'AI for your industry',
+        'titulo' => 'See your industry’s routine with AI at work.',
+        'texto' => 'A few examples of what CGM AI does in the day-to-day of each business.',
+        'ilustracao' => 'Illustrative example',
+        'itens' => [
+            [
+                'chave' => 'restaurantes', 'nome' => 'Restaurants', 'frase' => 'Orders, kitchen and customers in sync.',
+                'situacoes' => ['Menu, hours and delivery fee answered instantly', 'Orders organized and sent to the team', 'A summary of the day’s activity, no spreadsheet needed'],
+                'cena' => [
+                    ['tipo' => 'cliente', 'texto' => 'Do you deliver downtown? I’d like 2 lunch boxes.'],
+                    ['tipo' => 'ia', 'texto' => 'We do! Can you confirm the address and payment method?'],
+                    ['tipo' => 'status', 'texto' => 'Order sent to the kitchen'],
+                ],
+            ],
+            [
+                'chave' => 'clinicas', 'nome' => 'Clinics', 'frase' => 'A full schedule and well-served patients.',
+                'situacoes' => ['Confirms appointments the day before', 'Answers questions about hours, address and preparation after hours', 'Lists patients who haven’t returned in months, with a message ready for your approval'],
+                'cena' => [
+                    ['tipo' => 'ia', 'texto' => 'Hi, Marina! Your appointment is tomorrow at 9 am. Can you confirm?'],
+                    ['tipo' => 'cliente', 'texto' => 'Confirmed! Do I need to fast?'],
+                    ['tipo' => 'ia', 'texto' => 'Yes, 8 hours of fasting, following the clinic’s instructions.'],
+                    ['tipo' => 'status', 'texto' => 'Appointment confirmed'],
+                ],
+            ],
+            [
+                'chave' => 'agencias', 'nome' => 'Marketing agencies', 'frase' => 'More delivered, less rush.',
+                'situacoes' => ['Meeting minutes ready right after the call', 'Post drafts sent for the client’s approval', 'Monthly report built with the right numbers'],
+                'cena' => [
+                    ['tipo' => 'ia', 'texto' => 'Drafts of this week’s 4 posts are ready for review.'],
+                    ['tipo' => 'cliente', 'texto' => 'Approved, just swap the photo on the second one.'],
+                    ['tipo' => 'status', 'texto' => 'Waiting for you: photo change'],
+                ],
+            ],
+            [
+                'chave' => 'corretores', 'nome' => 'Real estate agents', 'frase' => 'Leads answered while they are still interested.',
+                'situacoes' => ['Replies to overnight inquiries with the property details', 'Suggests viewing times that fit your calendar', 'Flags who is still waiting for a reply'],
+                'cena' => [
+                    ['tipo' => 'cliente', 'texto' => 'Is this apartment still available?'],
+                    ['tipo' => 'ia', 'texto' => 'It is! 2 bedrooms, 1 parking spot. Want to visit Saturday at 10 am?'],
+                    ['tipo' => 'status', 'texto' => 'Viewing suggested for Saturday, 10 am'],
+                ],
+            ],
+        ],
+        'outro' => [
+            'titulo' => 'Don’t see your industry? Tell us how your business works.',
+            'texto' => 'The examples change, the logic stays the same: AI takes over the routine and your team handles what needs people.',
+            'cta' => 'Tell us how it works',
+        ],
+    ],
     'sites' => [
         'eyebrow' => 'Websites',
         'titulo' => 'CGM builds your company website.',

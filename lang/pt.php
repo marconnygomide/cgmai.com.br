@@ -191,6 +191,56 @@ return [
             ],
         ],
     ],
+    'segmentos' => [
+        'eyebrow' => 'IA para o seu segmento',
+        'titulo' => 'Veja a rotina do seu ramo com a IA trabalhando.',
+        'texto' => 'Alguns exemplos do que a CGM AI faz no dia a dia de cada negócio.',
+        'ilustracao' => 'Exemplo ilustrativo',
+        'itens' => [
+            [
+                'chave' => 'restaurantes', 'nome' => 'Restaurantes', 'frase' => 'Pedido, cozinha e cliente no mesmo ritmo.',
+                'situacoes' => ['Cardápio, horário e taxa de entrega respondidos na hora', 'Pedido organizado e enviado para a equipe', 'Resumo do movimento do dia, sem planilha'],
+                'cena' => [
+                    ['tipo' => 'cliente', 'texto' => 'Vocês entregam no Centro? Quero 2 marmitas.'],
+                    ['tipo' => 'ia', 'texto' => 'Entregamos sim! Confirma o endereço e a forma de pagamento?'],
+                    ['tipo' => 'status', 'texto' => 'Pedido enviado para a cozinha'],
+                ],
+            ],
+            [
+                'chave' => 'clinicas', 'nome' => 'Clínicas', 'frase' => 'Agenda cheia e paciente bem atendido.',
+                'situacoes' => ['Confirma a consulta na véspera', 'Tira dúvidas de horário, endereço e preparo fora do expediente', 'Lista quem não volta há meses, com mensagem pronta para você aprovar'],
+                'cena' => [
+                    ['tipo' => 'ia', 'texto' => 'Olá, Marina! Sua consulta é amanhã às 9h. Confirma?'],
+                    ['tipo' => 'cliente', 'texto' => 'Confirmo! Preciso ir em jejum?'],
+                    ['tipo' => 'ia', 'texto' => 'Sim, jejum de 8 horas, conforme o preparo da clínica.'],
+                    ['tipo' => 'status', 'texto' => 'Consulta confirmada'],
+                ],
+            ],
+            [
+                'chave' => 'agencias', 'nome' => 'Agências de marketing', 'frase' => 'Mais entregas, menos correria.',
+                'situacoes' => ['Ata da reunião pronta logo depois da chamada', 'Rascunhos de posts enviados para aprovação do cliente', 'Relatório do mês montado com os números certos'],
+                'cena' => [
+                    ['tipo' => 'ia', 'texto' => 'Rascunho dos 4 posts da semana pronto para revisão.'],
+                    ['tipo' => 'cliente', 'texto' => 'Aprovado, só troque a foto do segundo.'],
+                    ['tipo' => 'status', 'texto' => 'Aguardando você: ajuste da foto'],
+                ],
+            ],
+            [
+                'chave' => 'corretores', 'nome' => 'Corretores de imóveis', 'frase' => 'Lead respondido enquanto ainda está interessado.',
+                'situacoes' => ['Responde o contato da noite com as informações do imóvel', 'Sugere horários de visita para a sua agenda', 'Avisa quem ficou sem retorno'],
+                'cena' => [
+                    ['tipo' => 'cliente', 'texto' => 'Esse apartamento ainda está disponível?'],
+                    ['tipo' => 'ia', 'texto' => 'Está sim! 2 quartos, 1 vaga. Quer visitar sábado às 10h?'],
+                    ['tipo' => 'status', 'texto' => 'Visita sugerida para sábado, 10h'],
+                ],
+            ],
+        ],
+        'outro' => [
+            'titulo' => 'Seu ramo não está aqui? Conte como a empresa trabalha.',
+            'texto' => 'Os exemplos mudam, a lógica é a mesma: a IA assume a rotina e a sua equipe cuida do que exige gente.',
+            'cta' => 'Contar como funciona',
+        ],
+    ],
     'sites' => [
         'eyebrow' => 'Sites',
         'titulo' => 'A CGM cria o site da sua empresa.',

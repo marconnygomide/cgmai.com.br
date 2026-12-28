@@ -21,11 +21,16 @@
   .campo { @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-brand-50 placeholder-slate-500 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30; }
   .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
   .js [data-reveal].is-visible { opacity: 1; transform: none; }
+  /* Mini-cenas dos segmentos: as falas entram em sequência quando o card é revelado. */
+  .js [data-reveal] .cena-linha { opacity: 0; transform: translateY(8px); }
+  .js [data-reveal].is-visible .cena-linha { animation: cena-entra .5s ease forwards; animation-delay: calc(var(--i) * .7s + .3s); }
+  @keyframes cena-entra { to { opacity: 1; transform: none; } }
   #fade { @apply pointer-events-none fixed inset-0 z-[60] bg-ink opacity-0; transition: opacity .2s ease; }
   #fade.ativo { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .cena-linha, .js [data-reveal] .cena-linha, .js [data-reveal].is-visible .cena-linha { opacity: 1; transform: none; animation: none; }
   #fade { display: none; }
 }

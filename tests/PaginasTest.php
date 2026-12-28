@@ -15,7 +15,7 @@ final class PaginasTest extends TestCase
     private const SINAIS_PT = ['você', 'empresa', 'ção', 'Seu ramo', 'Conte como'];
 
     /** Ordem das seções da home. */
-    private const ORDEM_HOME = ['topo', 'areas', 'platform', 'precos', 'sites', 'como-trabalhamos', 'faq', 'contato'];
+    private const ORDEM_HOME = ['topo', 'areas', 'platform', 'precos', 'segmentos', 'sites', 'como-trabalhamos', 'faq', 'contato'];
 
     /** @var array<string, string> */
     private static array $cache = [];
@@ -162,6 +162,33 @@ final class PaginasTest extends TestCase
         $ordenadas = $posicoes;
         sort($ordenadas);
         self::assertSame($ordenadas, $posicoes);
+    }
+
+    /** @dataProvider homes */
+    public function testSegmentos(string $script): void
+    {
+        $secao = $this->secao(self::renderizar($script), 'segmentos');
+        foreach (['restaurantes', 'clinicas', 'agencias', 'corretores'] as $ramo) {
+            $inicio = strpos($secao, 'data-segmento="' . $ramo . '"');
+            self::assertNotFalse($inicio, $ramo);
+            $fim = strpos($secao, '</article>', $inicio);
+            $card = substr($secao, $inicio, $fim - $inicio);
+            $linhas = substr_count($card, 'cena-linha');
+            self::assertGreaterThanOrEqual(3, $linhas, $ramo);
+            self::assertLessThanOrEqual(4, $linhas, $ramo);
+            self::assertStringContainsString(self::TESTE_WHATSAPP, $card, $ramo);
+        }
+        self::assertStringContainsString('href="?ramo=outro#contato"', $secao);
+        self::assertStringContainsString($script === 'index.php' ? 'Exemplo ilustrativo' : 'Illustrative example', $secao);
+    }
+
+    /** @dataProvider homes */
+    public function testSegmentosSemProdutoDeTerceiros(string $script): void
+    {
+        $secao = $this->secao(self::renderizar($script), 'segmentos');
+        foreach (['Mercado Livre', 'Neusa', 'Imobi', 'Pix'] as $nome) {
+            self::assertStringNotContainsString($nome, $secao, $nome);
+        }
     }
 
     /** Trecho do HTML da seção com o id dado até a próxima <section. */
