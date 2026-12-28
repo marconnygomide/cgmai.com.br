@@ -9,8 +9,12 @@
     <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-400"><?= e(t('hero.text')) ?></p>
     <div class="mt-10 flex flex-wrap justify-center gap-4">
       <a href="#contato" class="btn-primary"><?= e(t('hero.cta')) ?></a>
+      <a href="<?= e(t('teste_whatsapp.url')) ?>" target="_blank" rel="noopener" class="btn-ghost"><?= e(t('teste_whatsapp.rotulo')) ?></a>
       <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-ghost"><?= e(t('hero.cta_whatsapp')) ?></a>
     </div>
+    <?php if (t('teste_whatsapp.nota') !== ''): ?>
+      <p class="mt-4 text-sm text-slate-500"><?= e(t('teste_whatsapp.nota')) ?></p>
+    <?php endif; ?>
     <p class="mt-10 text-xs font-semibold uppercase tracking-[0.25em] text-slate-400">
       by <a href="https://www.cgmit.com" target="_blank" rel="noopener" class="text-brand-500 hover:text-brand-100">CGM IT</a>
     </p>

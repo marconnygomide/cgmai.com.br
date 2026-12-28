@@ -13,17 +13,55 @@ return [
         'description' => 'AI agents, MCP, RAG and automated customer service on WhatsApp and Instagram. CGM AI puts artificial intelligence to work for your business.',
         'og_description' => 'AI agents, MCP, RAG and automated customer service on WhatsApp and Instagram.',
     ],
-    'menu' => ['agents' => 'Agents', 'mcp' => 'MCP', 'rag' => 'RAG', 'atendimento' => 'Customer service', 'contato' => 'Contact'],
+    'menu' => ['platform' => 'Platform', 'areas' => 'Areas', 'precos' => 'Pricing', 'segmentos' => 'Industries', 'contato' => 'Contact'],
     'menu_open' => 'Open menu',
     'home_label' => 'CGM AI — home',
     'whatsapp' => 'WhatsApp',
     'hero' => [
-        'eyebrow' => 'Agents • MCP • RAG • WhatsApp • Instagram',
-        'title_1' => 'Artificial intelligence that ',
-        'title_2' => 'works for your business',
-        'text' => 'We automate tasks, connect AI to your systems and documents, and answer your customers in seconds. Less repetitive work, more time for what drives results.',
-        'cta' => 'Contact us',
-        'cta_whatsapp' => 'Message us on WhatsApp',
+        'eyebrow' => 'Customer service • Sales • Finance • Controlling • Marketing',
+        'title_1' => 'AI working across your business, ',
+        'title_2' => 'from customer service to controlling',
+        'text' => 'We answer your customers instantly, prepare proposals, billing and reports, and put your numbers one question away. AI handles the repetitive work; you approve what matters.',
+        'cta' => 'I want AI in my business',
+        'cta_whatsapp' => 'Talk to CGM AI',
+    ],
+    'teste_whatsapp' => [
+        'url' => 'https://wa.me/5531990997365?text=oi',
+        'rotulo' => 'Try it now on WhatsApp',
+        'nota' => 'The demo is in Portuguese.',
+    ],
+    'areas' => [
+        'eyebrow' => 'AI in every area',
+        'titulo' => 'Every department with an extra pair of hands.',
+        'texto' => 'AI takes over the routine that repeats every day and delivers the work ready for your team to review.',
+        'aprovacao' => 'Money, customers and publishing only move forward with your OK: AI prepares, people decide.',
+        'itens' => [
+            [
+                'id' => 'atendimento', 'nome' => 'Customer service', 'frase' => 'Nobody is left without an answer, not even at 11 pm on a Sunday.',
+                'tarefas' => ['Replies on WhatsApp and Instagram at any hour', 'Hands over to your team with the full conversation', 'Confirms appointments and answers the most common questions'],
+                'icone' => '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
+            ],
+            [
+                'id' => 'comercial', 'nome' => 'Sales', 'frase' => 'No lead goes cold for lack of follow-up.',
+                'tarefas' => ['Qualifies new contacts and flags who is ready to buy', 'Prepares the proposal with the customer’s details', 'Reminds you to follow up on the agreed day'],
+                'icone' => '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+            ],
+            [
+                'id' => 'financeiro', 'nome' => 'Finance', 'frase' => 'What is due, what came in and what is missing, no spreadsheet needed.',
+                'tarefas' => ['Reminds customers before the due date', 'Sends reminders following the rules you approved', 'Sums up the day’s cash at the end of the afternoon'],
+                'icone' => '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>',
+            ],
+            [
+                'id' => 'controladoria', 'nome' => 'Controlling', 'frase' => 'Numbers closed before the meeting, not after.',
+                'tarefas' => ['Compares budget with actuals and points out gaps', 'Builds the management report at the agreed time', 'Answers questions about the numbers in plain language'],
+                'icone' => '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+            ],
+            [
+                'id' => 'marketing', 'nome' => 'Marketing', 'frase' => 'Steady presence without pulling anyone away from what matters.',
+                'tarefas' => ['Drafts posts and campaigns for your approval', 'Replies to comments using the words you set', 'Shows what worked during the month'],
+                'icone' => '<path d="M3 11v2l11 5V6L3 11z"/><path d="M14 9a4 4 0 010 6M18 7a7 7 0 010 10"/>',
+            ],
+        ],
     ],
     'servicos' => [
         [

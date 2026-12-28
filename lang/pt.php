@@ -13,17 +13,55 @@ return [
         'description' => 'Agentes de IA, MCP, RAG e atendimento automático no WhatsApp e no Instagram. A CGM AI coloca a inteligência artificial para trabalhar pela sua empresa.',
         'og_description' => 'Agentes de IA, MCP, RAG e atendimento automático no WhatsApp e no Instagram.',
     ],
-    'menu' => ['agents' => 'Agents', 'mcp' => 'MCP', 'rag' => 'RAG', 'atendimento' => 'Atendimento', 'contato' => 'Contato'],
+    'menu' => ['platform' => 'Platform', 'areas' => 'Áreas', 'precos' => 'Preços', 'segmentos' => 'Segmentos', 'contato' => 'Contato'],
     'menu_open' => 'Abrir menu',
     'home_label' => 'CGM AI — início',
     'whatsapp' => 'WhatsApp',
     'hero' => [
-        'eyebrow' => 'Agents • MCP • RAG • WhatsApp • Instagram',
-        'title_1' => 'Inteligência artificial que ',
-        'title_2' => 'trabalha pela sua empresa',
-        'text' => 'Automatizamos tarefas, conectamos a IA aos seus sistemas e documentos e atendemos seus clientes em segundos. Menos trabalho repetitivo, mais tempo para o que gera resultado.',
-        'cta' => 'Fale conosco',
-        'cta_whatsapp' => 'Chamar no WhatsApp',
+        'eyebrow' => 'Atendimento • Comercial • Financeiro • Controladoria • Marketing',
+        'title_1' => 'IA trabalhando na sua empresa, ',
+        'title_2' => 'do atendimento à controladoria',
+        'text' => 'Respondemos seus clientes na hora, preparamos propostas, cobranças e relatórios e deixamos os números da empresa a uma pergunta de distância. A IA faz o trabalho repetitivo; você aprova o que importa.',
+        'cta' => 'Quero IA na minha empresa',
+        'cta_whatsapp' => 'Falar com a CGM AI',
+    ],
+    'teste_whatsapp' => [
+        'url' => 'https://wa.me/5531990997365?text=oi',
+        'rotulo' => 'Testar agora no WhatsApp',
+        'nota' => '',
+    ],
+    'areas' => [
+        'eyebrow' => 'IA em cada área',
+        'titulo' => 'Cada setor da empresa com um par de mãos a mais.',
+        'texto' => 'A IA assume a rotina que se repete todo dia e entrega o trabalho pronto para a sua equipe revisar.',
+        'aprovacao' => 'Dinheiro, cliente e publicação só seguem com o seu OK: a IA prepara, a pessoa decide.',
+        'itens' => [
+            [
+                'id' => 'atendimento', 'nome' => 'Atendimento', 'frase' => 'Ninguém fica sem resposta, nem às 23h de domingo.',
+                'tarefas' => ['Responde no WhatsApp e no Instagram a qualquer hora', 'Passa para a equipe com o histórico da conversa', 'Confirma horários e tira as dúvidas mais comuns'],
+                'icone' => '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
+            ],
+            [
+                'id' => 'comercial', 'nome' => 'Comercial', 'frase' => 'Nenhum contato esfria por falta de retorno.',
+                'tarefas' => ['Qualifica quem chegou e separa quem está pronto para comprar', 'Prepara a proposta com os dados do cliente', 'Lembra o retorno no dia combinado'],
+                'icone' => '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+            ],
+            [
+                'id' => 'financeiro', 'nome' => 'Financeiro', 'frase' => 'O que vence, o que entrou e o que falta, sem planilha.',
+                'tarefas' => ['Avisa o cliente antes do vencimento', 'Cobra com a régua que você aprovou', 'Resume o caixa do dia no fim da tarde'],
+                'icone' => '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9h.01M18 15h.01"/>',
+            ],
+            [
+                'id' => 'controladoria', 'nome' => 'Controladoria', 'frase' => 'Os números fechados antes da reunião, não depois.',
+                'tarefas' => ['Compara orçado com realizado e aponta os desvios', 'Monta o relatório gerencial no horário combinado', 'Responde perguntas sobre os números em linguagem simples'],
+                'icone' => '<path d="M4 20V4M4 20h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+            ],
+            [
+                'id' => 'marketing', 'nome' => 'Marketing', 'frase' => 'Presença constante sem tirar ninguém do que importa.',
+                'tarefas' => ['Rascunha posts e campanhas para você aprovar', 'Responde comentários com as palavras que você definiu', 'Mostra o que deu resultado no mês'],
+                'icone' => '<path d="M3 11v2l11 5V6L3 11z"/><path d="M14 9a4 4 0 010 6M18 7a7 7 0 010 10"/>',
+            ],
+        ],
     ],
     'servicos' => [
         [
