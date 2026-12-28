@@ -4,7 +4,7 @@ use CgmAi\I18n;
 
 // Em páginas internas os links apontam para a home do idioma; na home, só a âncora.
 $prefixo = ($paginaInterna ?? false) ? t('home') : '';
-$idiomas = ['pt' => ['PT', '/'], 'en' => ['EN', '/en/']];
+$idiomas = ['pt' => ['PT', $metaPagina['pt'] ?? '/'], 'en' => ['EN', $metaPagina['en'] ?? '/en/']];
 $seletor = static function () use ($idiomas): string {
     $html = '';
     foreach ($idiomas as $cod => [$rotulo, $url]) {

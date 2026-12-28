@@ -22,6 +22,14 @@ vendor/bin/phpunit
 - `public/` — raiz web (`index.php`, `contato.php`, `privacidade.php`, assets)
 - `lang/pt.php` e `lang/en.php` — **todos os textos do site** (português em `/`, inglês em `/en/`); as chaves dos dois arquivos devem ser as mesmas (há teste para isso)
 - `partials/` — pedaços da página, compartilhados pelos dois idiomas
+
+### Seções da home
+Ordem definida em `partials/pagina.php`: hero → áreas → CGM AI Platform (Knowledge, Connect, Engage, Agents) → preços → segmentos → sites → como trabalhamos → antes de começar (FAQ) → fale conosco. A página da Platform fica em `/platform/` e `/en/platform/` (`partials/platform-pagina.php`).
+
+- **Preços:** `precos.planos` em `lang/pt.php` e `lang/en.php` (valor, o que inclui, observação). A página da Platform reaproveita o plano `platform`.
+- **Segmentos e mini-cenas:** `segmentos.itens`; cada fala da cena é uma linha `['tipo' => 'cliente'|'ia'|'status', 'texto' => …]`. A animação é só CSS (`.cena-linha` em `src/input.css`) e fica parada para quem pede menos movimento.
+- **Teste no WhatsApp:** `teste_whatsapp.url` (número de demonstração 31 99099-7365).
+- **Formulário:** as opções de "O que você procura" e "Ramo" estão em `ContactForm::SERVICOS` e `ContactForm::RAMOS` (rótulos do e-mail) e em `contato.servicos`/`contato.ramos` (rótulos da página). Links como `/?interesse=platform#contato` e `/?ramo=outro#contato` já abrem o formulário com a opção escolhida.
 - `src/` — classes do formulário (`Config`, `Csrf`, `RateLimiter`, `ContactForm`, `Mailer`) e `input.css` do Tailwind
 - `storage/` — limite de envios e log de falhas de e-mail (fora da web)
 

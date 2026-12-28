@@ -118,3 +118,10 @@ Na sua máquina: `npm run build`, depois repita o `rsync` do passo 3. Se mudar o
 
 ## Usando Apache em vez de Nginx
 Aponte o `DocumentRoot` para `/var/www/cgmai.com.br/public`, ative `mod_rewrite` e `php-fpm` (ou `libapache2-mod-php`), e use `sudo certbot --apache`.
+
+## Hospedagem compartilhada (Hostinger)
+O projeto fica dentro de `~/domains/cgmai.com.br/public_html` (clonado do GitHub), e o `.htaccess` da raiz serve só a pasta `public/` e bloqueia o resto. Para atualizar:
+1. Na sua máquina, rode `npm run build` e faça commit do `public/assets/css/site.css` junto com a mudança (o servidor não tem Node nem precisa dele).
+2. Envie ao GitHub.
+3. No servidor: `cd ~/domains/cgmai.com.br/public_html && git pull`. Se o `composer.json` mudou, rode também `composer install --no-dev --optimize-autoloader`.
+4. Confira `https://cgmai.com.br/`, `/en/`, `/platform/` e `/en/platform/`, e envie uma mensagem de teste pelo formulário.

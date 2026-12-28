@@ -217,6 +217,8 @@ final class PaginasTest extends TestCase
         self::assertStringContainsString('R$ 667', $html);
         self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '?interesse=platform#contato"', $html);
         self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '#areas"', $html);
+        self::assertStringContainsString('<a href="/platform/" hreflang="pt"', $html);
+        self::assertStringContainsString('<a href="/en/platform/" hreflang="en"', $html);
     }
 
     /** Trecho do HTML da seção com o id dado até a próxima <section. */
