@@ -10,8 +10,8 @@ return [
     'privacy_url' => '/en/privacy.php',
     'meta' => [
         'title' => 'CGM AI — Artificial intelligence for business',
-        'description' => 'AI agents, MCP, RAG and automated customer service on WhatsApp and Instagram. CGM AI puts artificial intelligence to work for your business.',
-        'og_description' => 'AI agents, MCP, RAG and automated customer service on WhatsApp and Instagram.',
+        'description' => 'AI working across your business, from customer service to controlling. Meet CGM AI Platform, see pricing and what AI does in your industry.',
+        'og_description' => 'Customer service, sales, finance, controlling and marketing with AI. Meet CGM AI Platform.',
     ],
     'menu' => ['platform' => 'Platform', 'areas' => 'Areas', 'precos' => 'Pricing', 'segmentos' => 'Industries', 'contato' => 'Contact'],
     'menu_open' => 'Open menu',
@@ -79,6 +79,18 @@ return [
         ],
         'cta_pagina' => 'Explore the Platform',
         'url' => '/en/platform/',
+    ],
+    'platform_pagina' => [
+        'meta_title' => 'CGM AI Platform — AI customer service that answers, looks things up and hands over to your team',
+        'meta_description' => 'CGM AI Platform serves customers on WhatsApp using your own documents, looks up real data securely and delivers a daily summary. Knowledge, Connect, Engage and Agents modules.',
+        'hero_cta' => 'I want the Platform',
+        'comeca_titulo' => 'How it starts',
+        'comeca_texto' => 'No big project and no replacing what already works. We start with a fixed-scope pilot: one service flow, your documents, your WhatsApp number. You see it working with your customers, measure the results and only then decide to expand.',
+        'teste_titulo' => 'Try it now, it takes a minute',
+        'teste_texto' => 'Send "oi" to +55 31 99099-7365, choose Testar uma IA and ask a question as if you were one of your customers. The demo is in Portuguese.',
+        'teste_aviso' => 'The demo data is fictitious. For your business, we use its real documents and systems.',
+        'preco_titulo' => 'Pricing',
+        'preco_cta' => 'I want the Platform',
     ],
     'servicos' => [
         [

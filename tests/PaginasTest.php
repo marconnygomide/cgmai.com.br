@@ -50,7 +50,7 @@ final class PaginasTest extends TestCase
     /** @return array<string, array{string}> */
     public static function paginasEmIngles(): array
     {
-        return ['home' => ['en/index.php']];
+        return ['home' => ['en/index.php'], 'platform' => ['en/platform/index.php']];
     }
 
     public function testHomeRenderizaNosDoisIdiomas(): void
@@ -189,6 +189,34 @@ final class PaginasTest extends TestCase
         foreach (['Mercado Livre', 'Neusa', 'Imobi', 'Pix'] as $nome) {
             self::assertStringNotContainsString($nome, $secao, $nome);
         }
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function paginasPlatform(): array
+    {
+        return ['pt' => ['platform/index.php', 'pt'], 'en' => ['en/platform/index.php', 'en']];
+    }
+
+    /** @dataProvider paginasPlatform */
+    public function testPaginaPlatform(string $script, string $lang): void
+    {
+        $html = self::renderizar($script);
+        $pt = $lang === 'pt';
+        self::assertMatchesRegularExpression('#<h1[^>]*>[^<]*CGM AI Platform#', $html);
+        $canonico = 'https://cgmai.com.br' . ($pt ? '/platform/' : '/en/platform/');
+        self::assertStringContainsString('<link rel="canonical" href="' . $canonico . '">', $html);
+        self::assertStringContainsString('hreflang="pt-BR" href="https://cgmai.com.br/platform/"', $html);
+        self::assertStringContainsString('hreflang="en" href="https://cgmai.com.br/en/platform/"', $html);
+        self::assertStringContainsString('<meta property="og:url" content="' . $canonico . '">', $html);
+        foreach (['knowledge', 'connect', 'engage', 'agents'] as $id) {
+            self::assertStringContainsString('id="' . $id . '"', $html, $id);
+        }
+        self::assertStringContainsString($pt ? 'Como começa' : 'How it starts', $html);
+        self::assertStringContainsString(self::TESTE_WHATSAPP, $html);
+        self::assertStringContainsString($pt ? 'fictícios' : 'fictitious', $html);
+        self::assertStringContainsString('R$ 667', $html);
+        self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '?interesse=platform#contato"', $html);
+        self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '#areas"', $html);
     }
 
     /** Trecho do HTML da seção com o id dado até a próxima <section. */

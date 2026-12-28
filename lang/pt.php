@@ -10,8 +10,8 @@ return [
     'privacy_url' => '/privacidade.php',
     'meta' => [
         'title' => 'CGM AI — Inteligência artificial para empresas',
-        'description' => 'Agentes de IA, MCP, RAG e atendimento automático no WhatsApp e no Instagram. A CGM AI coloca a inteligência artificial para trabalhar pela sua empresa.',
-        'og_description' => 'Agentes de IA, MCP, RAG e atendimento automático no WhatsApp e no Instagram.',
+        'description' => 'IA trabalhando na sua empresa, do atendimento à controladoria. Conheça a CGM AI Platform, os preços e o que a IA faz no seu ramo.',
+        'og_description' => 'Atendimento, comercial, financeiro, controladoria e marketing com IA. Conheça a CGM AI Platform.',
     ],
     'menu' => ['platform' => 'Platform', 'areas' => 'Áreas', 'precos' => 'Preços', 'segmentos' => 'Segmentos', 'contato' => 'Contato'],
     'menu_open' => 'Abrir menu',
@@ -79,6 +79,18 @@ return [
         ],
         'cta_pagina' => 'Conhecer a Platform',
         'url' => '/platform/',
+    ],
+    'platform_pagina' => [
+        'meta_title' => 'CGM AI Platform — atendimento com IA que responde, consulta e passa para a equipe',
+        'meta_description' => 'A CGM AI Platform atende no WhatsApp com os documentos da sua empresa, consulta dados reais com segurança e entrega o resumo do dia. Módulos Knowledge, Connect, Engage e Agents.',
+        'hero_cta' => 'Quero a Platform',
+        'comeca_titulo' => 'Como começa',
+        'comeca_texto' => 'Sem projeto grande e sem trocar o que já funciona. Começamos com um piloto de escopo fechado: um atendimento, os seus documentos, o seu número de WhatsApp. Você vê funcionando com os seus clientes, mede o resultado e só então decide ampliar.',
+        'teste_titulo' => 'Teste agora, leva um minuto',
+        'teste_texto' => 'Mande "oi" para 31 99099-7365, escolha Testar uma IA e faça uma pergunta como se fosse um cliente da sua empresa.',
+        'teste_aviso' => 'Os dados da demonstração são fictícios. Na sua empresa, entram os documentos e os sistemas reais dela.',
+        'preco_titulo' => 'Quanto custa',
+        'preco_cta' => 'Quero a Platform',
     ],
     'servicos' => [
         [
