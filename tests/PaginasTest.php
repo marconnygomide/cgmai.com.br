@@ -15,7 +15,7 @@ final class PaginasTest extends TestCase
     private const SINAIS_PT = ['você', 'empresa', 'ção', 'Seu ramo', 'Conte como'];
 
     /** Ordem das seções da home. */
-    private const ORDEM_HOME = ['topo', 'areas', 'platform', 'precos', 'segmentos', 'sites', 'como-trabalhamos', 'faq', 'contato'];
+    private const ORDEM_HOME = ['topo', 'faixa-pacotes', 'areas', 'platform', 'precos', 'segmentos', 'sites', 'como-trabalhamos', 'faq', 'contato'];
 
     /** @var array<string, string> */
     private static array $cache = [];
@@ -50,7 +50,7 @@ final class PaginasTest extends TestCase
     /** @return array<string, array{string}> */
     public static function paginasEmIngles(): array
     {
-        return ['home' => ['en/index.php'], 'platform' => ['en/platform/index.php']];
+        return ['home' => ['en/index.php'], 'platform' => ['en/platform/index.php'], 'packages' => ['en/packages/index.php']];
     }
 
     public function testHomeRenderizaNosDoisIdiomas(): void
@@ -123,26 +123,63 @@ final class PaginasTest extends TestCase
     /** @dataProvider homes */
     public function testPrecos(string $script): void
     {
-        $precos = $this->secao(self::renderizar($script), 'precos');
-        foreach (['R$ 1.999', 'R$ 667', 'R$ 797', 'R$ 7.900', 'Meta'] as $texto) {
+        $pt = $script === 'index.php';
+        $html = self::renderizar($script);
+        $precos = $this->secao($html, 'precos');
+        $valores = $pt
+            ? ['R$ 300', 'R$ 3.000', 'R$ 10.000', 'R$ 667/mês', 'Meta']
+            : ['US$ 55', 'US$ 550', 'US$ 1,750', 'US$ 120/month', 'Meta'];
+        foreach ($valores as $texto) {
             self::assertStringContainsString($texto, $precos, $texto);
         }
-        foreach (['projeto', 'platform', 'implementacao'] as $chave) {
-            self::assertStringContainsString('href="?interesse=' . $chave . '#contato"', $precos, $chave);
+        foreach (['R$ 1.999', 'R$ 7.900', 'R$ 797', 'US$ 140', '13069850843'] as $antigo) {
+            self::assertStringNotContainsString($antigo, $html, $antigo);
         }
+        self::assertStringContainsString('https://wa.me/5531990997365?text=', $precos);
+        self::assertStringContainsString('https://wa.me/5531980301211?text=', $precos);
+        self::assertStringContainsString('href="' . ($pt ? '/pacotes/' : '/en/packages/') . '"', $precos);
         self::assertSame(1, substr_count($precos, 'data-destaque'));
+        $faixa = $this->secao($html, 'faixa-pacotes');
+        self::assertStringContainsString($pt ? 'R$ 300' : 'US$ 55', $faixa);
+        self::assertStringContainsString('href="#precos"', $faixa);
+    }
+
+    /** @return array<string, array{string, string}> */
+    public static function paginasPacotes(): array
+    {
+        return ['pt' => ['pacotes/index.php', 'pt'], 'en' => ['en/packages/index.php', 'en']];
+    }
+
+    /** @dataProvider paginasPacotes */
+    public function testPaginaPacotes(string $script, string $lang): void
+    {
+        $html = self::renderizar($script);
+        $pt = $lang === 'pt';
+        $canonico = 'https://cgmai.com.br' . ($pt ? '/pacotes/' : '/en/packages/');
+        self::assertStringContainsString('<link rel="canonical" href="' . $canonico . '">', $html);
+        self::assertStringContainsString('hreflang="pt-BR" href="https://cgmai.com.br/pacotes/"', $html);
+        self::assertStringContainsString('hreflang="en" href="https://cgmai.com.br/en/packages/"', $html);
+        foreach (['MCP server', 'MCP client', 'Fine-tuning', 'Machine learning', 'MLOps', 'SAP + I' . ($pt ? 'A' : 'I')] as $servico) {
+            self::assertStringContainsString($servico, $html, $servico);
+        }
+        foreach (['R$ 1.999', 'R$ 7.900', 'R$ 797', 'US$ 140'] as $antigo) {
+            self::assertStringNotContainsString($antigo, $html, $antigo);
+        }
+        self::assertStringContainsString('https://wa.me/5531990997365?text=', $html);
     }
 
     /** @dataProvider homes */
     public function testSites(string $script): void
     {
-        self::assertStringContainsString('href="?interesse=site#contato"', $this->secao(self::renderizar($script), 'sites'));
+        $sites = $this->secao(self::renderizar($script), 'sites');
+        self::assertStringContainsString('https://wa.me/5531990997365?text=', $sites);
+        self::assertStringContainsString($script === 'index.php' ? 'a partir de R$ 500' : 'from US$ 90', $sites);
     }
 
     /** @dataProvider homes */
     public function testFaq(string $script): void
     {
-        self::assertSame(6, substr_count($this->secao(self::renderizar($script), 'faq'), '<details'));
+        self::assertSame(8, substr_count($this->secao(self::renderizar($script), 'faq'), '<details'));
     }
 
     /** @dataProvider homes */
@@ -150,6 +187,8 @@ final class PaginasTest extends TestCase
     {
         $secao = $this->secao(self::renderizar($script), 'como-trabalhamos');
         self::assertStringContainsString($script === 'index.php' ? 'escopo fechado' : 'fixed scope', $secao);
+        self::assertStringContainsString('Start', $secao);
+        self::assertStringContainsString($script === 'index.php' ? 'Piloto' : 'Pilot', $secao);
     }
 
     /** @dataProvider homes */
@@ -214,7 +253,9 @@ final class PaginasTest extends TestCase
         self::assertStringContainsString($pt ? 'Como começa' : 'How it starts', $html);
         self::assertStringContainsString(self::TESTE_WHATSAPP, $html);
         self::assertStringContainsString($pt ? 'fictícios' : 'fictitious', $html);
-        self::assertStringContainsString('R$ 667', $html);
+        self::assertStringContainsString($pt ? 'R$ 667' : 'US$ 120', $html);
+        self::assertStringContainsString($pt ? 'R$ 797' : 'US$ 140', $html);
+        self::assertStringNotContainsString('13069850843', $html);
         self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '?interesse=platform#contato"', $html);
         self::assertStringContainsString('href="' . ($pt ? '/' : '/en/') . '#areas"', $html);
         self::assertStringContainsString('<a href="/platform/" hreflang="pt"', $html);

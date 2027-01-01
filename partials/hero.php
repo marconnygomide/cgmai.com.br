@@ -10,7 +10,7 @@
     <div class="mt-10 flex flex-wrap justify-center gap-4">
       <a href="#contato" class="btn-primary"><?= e(t('hero.cta')) ?></a>
       <a href="<?= e(t('teste_whatsapp.url')) ?>" target="_blank" rel="noopener" class="btn-ghost"><?= e(t('teste_whatsapp.rotulo')) ?></a>
-      <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-ghost"><?= e(t('hero.cta_whatsapp')) ?></a>
+      <a href="<?= e(t('whatsapp_atendimento.url')) ?>" target="_blank" rel="noopener" class="btn-ghost"><?= e(t('hero.cta_whatsapp')) ?></a>
     </div>
     <?php if (t('teste_whatsapp.nota') !== ''): ?>
       <p class="mt-4 text-sm text-slate-500"><?= e(t('teste_whatsapp.nota')) ?></p>

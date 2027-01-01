@@ -6,7 +6,7 @@
         <p class="eyebrow"><?= e(t('sites.eyebrow')) ?></p>
         <h2 class="mt-4 text-3xl font-bold text-white"><?= e(t('sites.titulo')) ?></h2>
         <p class="mt-5 text-slate-400"><?= e(t('sites.texto')) ?></p>
-        <a href="?interesse=site#contato" class="btn-primary mt-8"><?= e(t('sites.cta')) ?></a>
+        <a href="<?= e(t('sites.cta_url')) ?>" target="_blank" rel="noopener" class="btn-primary mt-8"><?= e(t('sites.cta')) ?></a>
       </div>
       <ul class="space-y-4 self-center">
         <?php foreach (t('sites.pontos') as $ponto): ?>

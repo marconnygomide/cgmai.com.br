@@ -25,6 +25,13 @@
   .js [data-reveal] .cena-linha { opacity: 0; transform: translateY(8px); }
   .js [data-reveal].is-visible .cena-linha { animation: cena-entra .5s ease forwards; animation-delay: calc(var(--i) * .7s + .3s); }
   @keyframes cena-entra { to { opacity: 1; transform: none; } }
+  /* Tabela da página de pacotes: rolagem horizontal controlada no celular. */
+  .tabela-wrap { overflow-x: auto; }
+  .tabela-pacotes { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; font-size: .875rem; }
+  .tabela-pacotes th, .tabela-pacotes td { padding: .875rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
+  .tabela-pacotes thead th { color: #fff; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.18); }
+  .tabela-pacotes tbody th { color: #fff; font-weight: 600; white-space: nowrap; }
+  .tabela-pacotes td { color: #cbd5e1; }
   #fade { @apply pointer-events-none fixed inset-0 z-[60] bg-ink opacity-0; transition: opacity .2s ease; }
   #fade.ativo { opacity: 1; }
 }

@@ -8,7 +8,7 @@ $metaPagina = [
     'pt' => '/platform/',
     'en' => '/en/platform/',
 ];
-$plano = array_values(array_filter(t('precos.planos'), static fn (array $p): bool => $p['chave'] === 'platform'))[0];
+$plano = t('precos.platform');
 $contatoPlatform = t('home') . '?interesse=platform#contato';
 require __DIR__ . '/head.php';
 require __DIR__ . '/header.php';
@@ -66,7 +66,7 @@ require __DIR__ . '/header.php';
         <ul class="mt-6 space-y-2 text-sm text-slate-300">
           <?php foreach ($plano['inclui'] as $item): ?><li><?= e($item) ?></li><?php endforeach; ?>
         </ul>
-        <p class="mt-4 text-xs text-slate-400"><?= e($plano['obs']) ?> <?= e(t('precos.nota')) ?></p>
+        <p class="mt-4 text-xs text-slate-400"><?= e($plano['obs']) ?> <?= e($plano['nota']) ?></p>
         <a href="<?= e($contatoPlatform) ?>" class="btn-primary mt-6 justify-center"><?= e(t('platform_pagina.preco_cta')) ?></a>
       </div>
     </div>

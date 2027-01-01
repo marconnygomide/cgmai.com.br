@@ -81,7 +81,7 @@ final class ContactFormTest extends TestCase
             $r = ContactForm::validate($this->valido(['servico' => $chave]));
             self::assertArrayNotHasKey('servico', $r['errors'], $chave);
         }
-        self::assertSame(['projeto', 'platform', 'implementacao', 'site', 'outro'], array_keys(ContactForm::SERVICOS));
+        self::assertSame(['start', 'piloto', 'assistida', 'platform', 'site', 'outro'], array_keys(ContactForm::SERVICOS));
         $r = ContactForm::validate($this->valido(['servico' => 'agents']));
         self::assertArrayHasKey('servico', $r['errors']);
     }

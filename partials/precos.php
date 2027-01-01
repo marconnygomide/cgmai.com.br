@@ -11,7 +11,9 @@
         <article class="card flex flex-col p-8 <?= $plano['destaque'] ? 'border-brand-500/60 bg-brand-600/10 shadow-2xl shadow-brand-600/20 lg:-my-4 lg:py-12' : '' ?>"<?= $plano['destaque'] ? ' data-destaque' : '' ?> data-reveal>
           <p class="text-xs font-semibold uppercase tracking-[0.18em] <?= $plano['destaque'] ? 'text-brand-100' : 'text-brand-500' ?>"><?= e($plano['etiqueta']) ?></p>
           <h3 class="mt-3 text-xl font-bold text-white"><?= e($plano['nome']) ?></h3>
-          <p class="mt-5 flex items-baseline gap-1 text-white">
+          <p class="mt-3 text-slate-300"><?= e($plano['frase']) ?></p>
+          <?php if ($plano['preco_prefixo'] !== ''): ?><p class="mt-5 text-sm text-slate-400"><?= e($plano['preco_prefixo']) ?></p><?php endif; ?>
+          <p class="<?= $plano['preco_prefixo'] !== '' ? 'mt-1' : 'mt-5' ?> flex flex-wrap items-baseline gap-1 text-white">
             <span class="text-4xl font-extrabold tracking-tight"><?= e($plano['preco']) ?></span>
             <?php if ($plano['periodo'] !== ''): ?><span class="text-sm text-slate-400"><?= e($plano['periodo']) ?></span><?php endif; ?>
           </p>
@@ -25,10 +27,13 @@
             <?php endforeach; ?>
           </ul>
           <p class="mt-6 text-xs text-slate-400"><?= e($plano['obs']) ?></p>
-          <a href="?interesse=<?= e($plano['chave']) ?>#contato" class="<?= $plano['destaque'] ? 'btn-primary' : 'btn-ghost' ?> mt-6 justify-center"><?= e($plano['cta']) ?></a>
+          <a href="<?= e($plano['cta_url']) ?>" target="_blank" rel="noopener" class="<?= $plano['destaque'] ? 'btn-primary' : 'btn-ghost' ?> mt-6 justify-center"><?= e($plano['cta']) ?></a>
         </article>
       <?php endforeach; ?>
     </div>
-    <p class="mx-auto mt-12 max-w-3xl text-center text-sm text-slate-400" data-reveal><?= e(t('precos.nota')) ?></p>
+    <div class="card mx-auto mt-12 max-w-3xl p-6 text-center md:p-8" data-reveal>
+      <p class="text-slate-300"><?= e(t('precos.platform.faixa_1')) ?><strong class="font-semibold text-white"><?= e(t('precos.platform.faixa_preco')) ?></strong><?= e(t('precos.platform.faixa_2')) ?></p>
+      <a href="<?= e(t('precos.url_pacotes')) ?>" class="btn-ghost mt-5"><?= e(t('precos.cta_pacotes')) ?></a>
+    </div>
   </div>
 </section>

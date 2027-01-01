@@ -6,6 +6,7 @@ require $partials . '/head.php';
 require $partials . '/header.php';
 echo '<main>';
 require $partials . '/hero.php';
+require $partials . '/faixa-pacotes.php';
 require $partials . '/areas.php';
 require $partials . '/platform-home.php';
 require $partials . '/precos.php';

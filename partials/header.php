@@ -27,7 +27,7 @@ $seletor = static function () use ($idiomas): string {
         <a href="<?= e($prefixo) ?>#<?= $id ?>" class="text-sm font-medium text-slate-300 transition hover:text-white"><?= e($rotulo) ?></a>
       <?php endforeach; ?>
       <span class="text-sm"><?= $seletor() ?></span>
-      <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-primary !py-2 text-sm"><?= e(t('whatsapp')) ?></a>
+      <a href="<?= e(t('whatsapp_atendimento.url')) ?>" target="_blank" rel="noopener" class="btn-primary !py-2 text-sm"><?= e(t('whatsapp')) ?></a>
     </nav>
     <div class="flex items-center gap-3 md:hidden">
       <span class="text-sm"><?= $seletor() ?></span>
@@ -40,6 +40,6 @@ $seletor = static function () use ($idiomas): string {
     <?php foreach (t('menu') as $id => $rotulo): ?>
       <a href="<?= e($prefixo) ?>#<?= $id ?>" class="block py-3 text-base font-medium text-slate-200"><?= e($rotulo) ?></a>
     <?php endforeach; ?>
-    <a href="https://wa.me/13069850843" target="_blank" rel="noopener" class="btn-primary mt-3 w-full justify-center"><?= e(t('whatsapp')) ?></a>
+    <a href="<?= e(t('whatsapp_atendimento.url')) ?>" target="_blank" rel="noopener" class="btn-primary mt-3 w-full justify-center"><?= e(t('whatsapp')) ?></a>
   </nav>
 </header>

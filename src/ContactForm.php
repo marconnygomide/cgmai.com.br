@@ -11,9 +11,10 @@ final class ContactForm
 {
     /** Ofertas do campo "O que você procura" (POST `servico`); rótulos em pt para o e-mail interno. */
     public const SERVICOS = [
-        'projeto' => 'Projeto de IA da Empresa',
+        'start' => 'CGM Start',
+        'piloto' => 'CGM Piloto',
+        'assistida' => 'CGM Implantação Assistida',
         'platform' => 'CGM AI Platform',
-        'implementacao' => 'Implementação',
         'site' => 'Site para a empresa',
         'outro' => 'Outro assunto',
     ];
